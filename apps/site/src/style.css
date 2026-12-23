@@ -1,0 +1,1103 @@
+@import '@fontsource-variable/cascadia-code';
+
+:root {
+  color-scheme: dark;
+  --bg: #0b0a0b;
+  --panel: #131313;
+  --surface: #1b1b1b;
+  --line: #2f2d2f;
+  --ink: #eeedeb;
+  --muted: #979592;
+  --accent: #f0509f;
+  --due: #e0904a;
+  --urgent: #ff7a68;
+  --gutter: max(20px, calc((100vw - 1280px) / 2), 5vw);
+  --out: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  font: 16px/1.6 'Cascadia Code Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-variant-ligatures: none;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+/* Tilted things hang off the sides. Clipping them on the root would still let the page scroll sideways. */
+main {
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+pre,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+/* The face is wide, so big sizes are pulled well in. */
+h1,
+h2 {
+  font-weight: 640;
+  letter-spacing: -0.075em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(2.4rem, 6.2vw, 5.9rem);
+}
+
+h3 {
+  font-size: 1.5rem;
+  letter-spacing: -0.04em;
+}
+
+p {
+  text-wrap: pretty;
+  color: var(--muted);
+}
+
+strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+section {
+  position: relative;
+  padding-inline: var(--gutter);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--accent);
+  color: #1b0a12;
+}
+
+.skip {
+  position: fixed;
+  z-index: 20;
+  top: 10px;
+  left: 10px;
+  padding: 0.5rem 1rem;
+  background: var(--ink);
+  color: var(--bg);
+  translate: 0 -80px;
+}
+
+.skip:focus {
+  translate: 0;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  height: 50px;
+  padding: 0 1.25rem;
+  border: 1px solid #454245;
+  border-radius: 10px;
+  background: var(--bg);
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.16s,
+    border-color 0.16s;
+}
+
+.button:hover {
+  background: var(--surface);
+  border-color: #6a666a;
+}
+
+.button.main {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #1b0a12;
+  font-weight: 640;
+}
+
+.button.main:hover {
+  background: #ff74b7;
+  border-color: #ff74b7;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+/* ---- Nav: out of the way going down, back when you scroll up. ---- */
+
+.nav {
+  position: fixed;
+  z-index: 10;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  padding-inline: var(--gutter);
+  transition:
+    translate 0.35s var(--out),
+    background-color 0.2s;
+}
+
+.nav.scrolled {
+  background: var(--bg);
+}
+
+.nav.away:not(:focus-within) {
+  translate: 0 -100%;
+}
+
+.nav a {
+  text-decoration: none;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 680;
+  letter-spacing: -0.04em;
+}
+
+.nav nav {
+  display: flex;
+  gap: clamp(1rem, 2.4vw, 2.2rem);
+  font-size: 0.9rem;
+}
+
+.nav nav a,
+footer a {
+  color: var(--muted);
+}
+
+/* Over the corona, grey would be hard to read. */
+.nav:not(.scrolled) nav a {
+  color: var(--ink);
+}
+
+.nav nav a:hover,
+footer a:hover {
+  color: var(--ink);
+}
+
+/* ---- Hero ---- */
+
+.hero {
+  /* Tall enough for the tilted screenshot to end inside it. */
+  min-height: calc(clamp(390px, 53vh, 540px) + max(48vw, 560px));
+  padding-top: clamp(130px, 19vh, 210px);
+}
+
+.pitch {
+  position: relative;
+  z-index: 2;
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 8.7vw, 8.6rem);
+  line-height: 0.94;
+}
+
+.hero h1 > span {
+  display: block;
+}
+
+.rise {
+  overflow: clip;
+  /* Room for descenders and the comma. */
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
+
+.rise > span {
+  display: block;
+}
+
+.pitch > p {
+  max-width: 28rem;
+  margin: 2rem 0 1.8rem;
+  font-size: 1.06rem;
+}
+
+.pitch > .small {
+  margin: 1.1rem 0 0;
+  font-size: 0.86rem;
+}
+
+.corona {
+  position: absolute;
+  z-index: 0;
+  width: min(74vw, 1150px);
+  aspect-ratio: 1;
+  right: max(-16vw, -240px);
+  top: calc(min(74vw, 1150px) * -0.17);
+  pointer-events: none;
+  translate: 0 calc(var(--t, 0.5) * 160px - 80px);
+}
+
+.hero-shot {
+  position: absolute;
+  z-index: 1;
+  left: 47vw;
+  top: clamp(390px, 53vh, 540px);
+  width: max(62vw, 720px);
+  max-width: none;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  rotate: -5deg;
+  box-shadow: 0 40px 90px -30px #000;
+  translate: 0 calc(var(--t, 0.5) * -140px + 70px);
+}
+
+@media (max-width: 900px) {
+  .hero {
+    min-height: 0;
+    padding-top: 80vw;
+    padding-bottom: 60px;
+  }
+  .hero h1 {
+    font-size: 13.4vw;
+  }
+  .corona {
+    width: 120vw;
+    right: -34vw;
+    top: -7vw;
+  }
+  .hero-shot {
+    position: relative;
+    left: 6vw;
+    top: 0;
+    width: 150vw;
+    margin-top: 70px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise > span {
+    animation: rise 1s 0.15s var(--out) both;
+  }
+  .rise + .rise > span {
+    animation-delay: 0.27s;
+  }
+  .pitch > :not(h1) {
+    animation: appear 0.9s 0.6s var(--out) both;
+  }
+  .hero-shot {
+    animation: settle 1.3s 0.35s var(--out) both;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(105%) rotate(3deg);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(160px) rotate(9deg);
+  }
+}
+
+/* ---- The eclipse: Brightspace, then Darkspace ---- */
+
+.eclipse {
+  padding: 0;
+  margin-top: 16vh;
+}
+
+.sky {
+  position: relative;
+  height: 100svh;
+  min-height: 480px;
+  overflow: clip;
+}
+
+.sunlit,
+.shadow {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: end;
+}
+
+.sunlit {
+  background: #fff;
+  color: #0b0a0b;
+  display: none;
+}
+
+.shadow {
+  background: var(--bg);
+}
+
+/* Both words end at the same place, and every letter is as wide as the next, so "space" never moves. */
+.word {
+  color: inherit;
+  font-size: clamp(2.9rem, 14.2vw, 15rem);
+  font-weight: 680;
+  letter-spacing: -0.075em;
+  line-height: 1;
+}
+
+.under {
+  width: 100%;
+  margin-top: 1.6rem;
+  font-size: clamp(1rem, 1.6vw, 1.4rem);
+  letter-spacing: -0.02em;
+}
+
+.sunlit .under {
+  color: #57535a;
+}
+
+.rim {
+  display: none;
+}
+
+.motion .eclipse {
+  height: 420vh;
+}
+
+.motion .sky {
+  position: sticky;
+  top: 0;
+}
+
+.motion .sunlit {
+  display: grid;
+  clip-path: circle(var(--sun, 0px) at 50% 50%);
+}
+
+.motion .sunlit > * {
+  opacity: var(--lit, 0);
+}
+
+.motion .shadow,
+.motion .sunlit {
+  /* Fixes the word box to Brightspace's eleven letters, so both layers line up. */
+  grid-template-columns: min(calc(11 * 0.511 * 14.2vw), calc(11 * 0.511 * 15rem));
+}
+
+.motion .shadow {
+  clip-path: circle(var(--moon, 0px) at var(--mx, 200%) var(--my, -100%));
+}
+
+.motion .rim {
+  display: block;
+  position: absolute;
+  left: var(--mx, 200%);
+  top: var(--my, -100%);
+  width: calc(var(--moon, 0px) * 2);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% -50%;
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 24px 8px var(--accent),
+    0 0 130px 50px #f0509f88;
+}
+
+.shadow .under {
+  text-align: right;
+}
+
+.motion .shadow .under {
+  opacity: var(--told, 0);
+}
+
+/* ---- Deadlines: scattered, then sorted ---- */
+
+.due {
+  padding-block: 180px;
+}
+
+.due .stage {
+  display: grid;
+  align-content: center;
+}
+
+.due h2 span,
+.tabs h2 span {
+  display: block;
+  margin-left: 0.95em;
+}
+
+.due ul {
+  display: grid;
+  gap: 0.75rem;
+  width: min(100%, 940px);
+  margin: clamp(2rem, 6vh, 4rem) 0 0 auto;
+}
+
+.due li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding: clamp(0.7rem, 1.7vh, 1.05rem) 1.3rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.due b,
+.names b {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.due b {
+  margin-right: 0.4rem;
+}
+
+.due time {
+  flex: none;
+  color: var(--due);
+}
+
+.due .urgent {
+  color: var(--urgent);
+}
+
+.due .after {
+  justify-self: end;
+  width: min(100%, 940px);
+  margin-top: 1.3rem;
+}
+
+.motion .due {
+  height: 320vh;
+  padding-block: 0;
+}
+
+.motion .due .stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 620px;
+  /* Clips the strays sideways only. */
+  overflow-x: clip;
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
+}
+
+.motion .due h2 {
+  position: relative;
+  z-index: 1;
+}
+
+.motion .due h2 span {
+  color: color-mix(in oklab, var(--ink) calc(var(--sorted, 0) * 100%), #333133);
+}
+
+.motion .due li {
+  will-change: transform;
+}
+
+.motion .due .after {
+  opacity: var(--sorted, 0);
+}
+
+@media (max-width: 620px) {
+  .due li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+    font-size: 0.86rem;
+  }
+}
+
+/* ---- Four tabs ---- */
+
+.tabs {
+  padding-block: 160px 100px;
+}
+
+.panels {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(14px, 2vw, 30px);
+  margin: 90px -2.5vw 0;
+}
+
+.panels figure {
+  rotate: var(--r);
+  margin-top: var(--drop);
+  /* Each panel climbs at its own speed. */
+  translate: 0 calc((0.5 - var(--t, 0.5)) * var(--climb));
+}
+
+.panels figcaption {
+  max-width: 17rem;
+  min-height: 3.2em;
+  margin: 0 0 1rem 0.4rem;
+  display: flex;
+  align-items: flex-end;
+  letter-spacing: -0.03em;
+}
+
+.panels img {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 30px 70px -30px #000;
+}
+
+.panels figure:nth-child(1) {
+  --r: -5deg;
+  --drop: 60px;
+  --climb: 160px;
+}
+
+.panels figure:nth-child(2) {
+  --r: 2.5deg;
+  --drop: 0px;
+  --climb: 420px;
+}
+
+.panels figure:nth-child(3) {
+  --r: -2deg;
+  --drop: 150px;
+  --climb: 240px;
+}
+
+.panels figure:nth-child(4) {
+  --r: 5deg;
+  --drop: 40px;
+  --climb: 560px;
+}
+
+@media (max-width: 900px) {
+  .panels {
+    grid-template-columns: 1fr 1fr;
+    margin-inline: 0;
+  }
+  .panels figure {
+    --climb: 60px !important;
+  }
+  .panels figcaption {
+    font-size: 0.86rem;
+  }
+}
+
+/* ---- Names ---- */
+
+.names {
+  display: grid;
+  gap: 90px;
+  padding-block: 180px;
+}
+
+.names h2 + p,
+.demo h2 + p {
+  max-width: 34rem;
+  margin-top: 1.6rem;
+  font-size: 1.06rem;
+}
+
+.names li {
+  display: grid;
+  gap: 0.3rem;
+  width: fit-content;
+}
+
+.names li + li {
+  margin-top: 3.2rem;
+}
+
+.names li:nth-child(2) {
+  margin-left: 16vw;
+}
+
+.names li:nth-child(3) {
+  margin-left: 5vw;
+}
+
+.type {
+  min-height: 1.25em;
+  font-size: clamp(1.35rem, 4.1vw, 3.9rem);
+  font-weight: 350;
+  letter-spacing: -0.065em;
+  line-height: 1.2;
+  color: var(--muted);
+}
+
+.type.named {
+  color: var(--ink);
+  font-weight: 640;
+}
+
+.type.typing::after {
+  content: '';
+  display: inline-block;
+  width: 0.08em;
+  height: 1em;
+  margin-left: 0.08em;
+  background: var(--accent);
+  vertical-align: -0.14em;
+}
+
+/* ---- Demo ---- */
+
+.demo {
+  padding-block: 160px;
+  scroll-margin-top: -80px;
+}
+
+.window {
+  height: min(820px, 86svh);
+  margin-top: 64px;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: var(--panel);
+  border: 1px solid #454245;
+  border-radius: 14px;
+  overflow: hidden;
+  transform-origin: 50% 0;
+  transform: perspective(1600px) rotateX(calc(var(--tip, 0) * 24deg)) scale(calc(1 - var(--tip, 0) * 0.1));
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 0.55rem 1rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.bar span {
+  margin-right: auto;
+}
+
+.bar button,
+.copy {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0.2rem 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.bar :is(a, button) {
+  text-underline-offset: 4px;
+}
+
+.bar :is(a, button):hover {
+  color: var(--ink);
+}
+
+iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--panel);
+}
+
+/* ---- Privacy ---- */
+
+.privacy {
+  padding-block: 180px;
+  scroll-margin-top: -100px;
+}
+
+.privacy h2 {
+  font-size: clamp(1.7rem, 4.5vw, 4.3rem);
+  font-weight: 560;
+  line-height: 1.16;
+  text-wrap: wrap;
+}
+
+.privacy .button {
+  margin-top: 3.4rem;
+}
+
+.word-lit {
+  transition: color 0.35s;
+}
+
+.word-lit:not(.on) {
+  color: #3d3a3d;
+}
+
+/* ---- What it won't do ---- */
+
+.wont {
+  display: grid;
+  grid-template-columns: 1fr 1.7fr;
+  gap: 60px;
+  padding-block: 120px;
+}
+
+.wont h2 {
+  font-size: clamp(2.2rem, 3.8vw, 3.6rem);
+}
+
+.wont dl > div {
+  padding: 1.7rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.wont dt {
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+}
+
+.wont dd {
+  margin-top: 0.35rem;
+  max-width: 38rem;
+  color: var(--muted);
+}
+
+/* ---- Install ---- */
+
+.install {
+  padding-block: 180px 120px;
+  scroll-margin-top: -90px;
+}
+
+.ways {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: clamp(50px, 8vw, 120px);
+  margin-top: 70px;
+}
+
+.way {
+  min-width: 0;
+}
+
+.way > p {
+  max-width: 30rem;
+  margin: 0.7rem 0 1.6rem;
+}
+
+ol {
+  list-style: none;
+  counter-reset: step;
+  margin-top: 2.2rem;
+  color: var(--muted);
+}
+
+ol li {
+  counter-increment: step;
+  display: block;
+  position: relative;
+  padding: 0 0 1.2rem 2.6rem;
+}
+
+ol li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 640;
+}
+
+.copy {
+  padding: 0;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.copy:hover {
+  color: var(--accent);
+}
+
+.prompt {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.prompt .button {
+  width: calc(100% - 24px);
+  margin: 12px 12px 0;
+  justify-content: center;
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.prompt .button:hover {
+  background: #fff;
+}
+
+pre {
+  /* Only a taste of it: people copy this, they don't read it. */
+  max-height: 8.5rem;
+  overflow: hidden;
+  mask-image: linear-gradient(#000 25%, transparent 95%);
+  padding: 1.2rem 1.3rem 0;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.86rem;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* When copying fails, the whole text has to be there to select. */
+pre.open {
+  max-height: none;
+  mask-image: none;
+  padding-bottom: 1.4rem;
+}
+
+.way > .by-hand {
+  margin: 1.2rem 0 0;
+}
+
+@media (max-width: 900px) {
+  .wont,
+  .ways {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---- The end, and a pile of grades to throw around ---- */
+
+.end {
+  min-height: 100svh;
+  padding-block: 200px 0;
+  overflow: clip;
+}
+
+.end h2 {
+  font-size: clamp(2.6rem, 9vw, 8.8rem);
+}
+
+.end h2 span {
+  display: block;
+  width: fit-content;
+}
+
+.end h2 span + span {
+  margin-left: 0.5em;
+}
+
+.end h2,
+.end .actions {
+  position: relative;
+  z-index: 1;
+}
+
+/* Lets a tile be picked up from behind the letters. */
+.end h2 {
+  pointer-events: none;
+}
+
+.end .actions {
+  width: fit-content;
+  margin-top: 3rem;
+}
+
+.pile {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: flex-end;
+  margin-top: 90px;
+  padding-bottom: 24px;
+}
+
+.pile > * {
+  display: grid;
+  place-items: center;
+  height: 58px;
+  padding: 0 1.2rem;
+  background: var(--surface);
+  border: 1px solid #454245;
+  border-radius: 12px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.pile .grade {
+  height: 104px;
+  min-width: 104px;
+  border-radius: 24px;
+  color: var(--accent);
+  font-size: 2.2rem;
+  letter-spacing: -0.08em;
+}
+
+.pile .logo {
+  width: 124px;
+  height: 124px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.pile .logo img {
+  width: 124px;
+  pointer-events: none;
+}
+
+.code-chip {
+  color: var(--accent);
+}
+
+.due-chip {
+  color: var(--due);
+}
+
+.urgent-chip {
+  color: var(--urgent);
+}
+
+.pile.live {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.pile.live > * {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  will-change: transform;
+}
+
+.pile.live > .held {
+  cursor: grabbing;
+}
+
+@media (max-width: 700px) {
+  .pile > * {
+    height: 44px;
+    padding: 0 0.9rem;
+    font-size: 0.86rem;
+  }
+  .pile .grade {
+    height: 68px;
+    min-width: 68px;
+    border-radius: 17px;
+    font-size: 1.4rem;
+  }
+  .pile .logo,
+  .pile .logo img {
+    width: 80px;
+    height: 80px;
+  }
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding: 1.6rem var(--gutter);
+  border-top: 1px solid var(--line);
+  font-size: 0.86rem;
+}
+
+footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.6rem;
+}
+
+footer a {
+  text-decoration: none;
+}
+
+@media (max-width: 620px) {
+  .nav nav {
+    font-size: 0.82rem;
+    gap: 0.9rem;
+  }
+  .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  .due,
+  .tabs,
+  .names,
+  .demo,
+  .privacy,
+  .install {
+    padding-block: 110px;
+  }
+  .tabs h2 {
+    font-size: 8.1vw;
+  }
+  .names li:nth-child(n) {
+    margin-left: 0;
+  }
+}
