@@ -1,0 +1,30 @@
+{
+  "name": "@darkspace/site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && pnpm --filter @darkspace/extension build && node scripts/pack-extension.ts",
+    "preview": "vite preview",
+    "check": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
+    "shots": "node scripts/shots.ts"
+  },
+  "dependencies": {
+    "@darkspace/core": "workspace:^",
+    "@darkspace/gradescope": "workspace:^",
+    "@darkspace/ui": "workspace:^",
+    "@fontsource-variable/cascadia-code": "^5.3.1",
+    "matter-js": "^0.20.0",
+    "svelte": "^5.63.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@sveltejs/ts-content-mapper": "^0.2.2",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "@types/matter-js": "^0.20.2",
+    "@types/node": "^26.6.12",
+    "fflate": "^0.8.2",
+    "svelte-check": "^4.8.2"
+  }
+}

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Darkspace: Purdue Brightspace, but fast</title>
+    <meta
+      name="description"
+      content="A faster, read-only dashboard for your Purdue courses, grades and deadlines. Free, as a Chrome and Edge extension or a desktop app."
+    />
+    <meta name="theme-color" content="#0b0a0b" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Darkspace: Purdue Brightspace, but fast" />
+    <meta property="og:description" content="Your courses, grades and deadlines in one quick, read-only dashboard." />
+    <meta property="og:url" content="%VITE_SITE_URL%/" />
+    <meta property="og:image" content="%VITE_SITE_URL%/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/icon-small.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon.png" />
+    <script>
+      // Scroll scenes are only laid out when there is a script to play them.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+    </script>
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav">
+      <a class="brand" href="#top"><img src="/icon.svg" alt="" width="30" height="30" />Darkspace</a>
+      <nav aria-label="Main">
+        <a href="#demo">Demo</a>
+        <a href="#privacy">Privacy</a>
+        <a href="https://github.com/aimeeaidanu/Darkspace">GitHub</a>
+        <a href="#install">Install</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" data-track>
+        <canvas class="corona" aria-hidden="true"></canvas>
+        <div class="pitch">
+          <h1><span class="rise"><span>Brightspace,</span></span> <span class="rise"><span>but fast.</span></span></h1>
+          <p>
+            Darkspace puts your Purdue courses, grades and deadlines on <strong>one quick page</strong>. It opens with
+            what it saved last time, then refreshes in the background.
+          </p>
+          <div class="actions">
+            <!--if store--><a class="button main" href="STORE_URL">Add to Chrome</a><!--endif--><!--if no-store--><a class="button main" href="#install">Get the extension</a><!--endif-->
+            <a class="button" href="#demo">Try it here first</a>
+          </div>
+          <p class="small">Free. For Chrome and Edge, or as a desktop app.</p>
+        </div>
+        <img
+          class="hero-shot"
+          src="/shots/home.png"
+          width="2360"
+          height="1600"
+          alt="The Darkspace dashboard: a card for each course, and a list of what is due next."
+        />
+      </section>
+
+      <section class="eclipse" data-pin="eclipse">
+        <div class="sky">
+          <div class="sunlit" aria-hidden="true">
+            <p class="word">Brightspace</p>
+            <p class="under">Your grades are in there somewhere.</p>
+          </div>
+          <div class="rim" aria-hidden="true"></div>
+          <div class="shadow">
+            <h2 class="word">Darkspace</h2>
+            <p class="under">Same courses, same grades, same login. Just easier to get to.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="due" data-pin="due">
+        <div class="stage">
+          <h2>Every deadline, <span>one list.</span></h2>
+          <ul>
+            <li data-x="22" data-y="-37" data-r="-10">
+              <span><b>ROBO 10100</b> Homework 3: Emergency stop</span><time class="urgent">2h 59m left</time>
+            </li>
+            <li data-x="-20" data-y="43" data-r="8">
+              <span><b>OCN 20500</b> Tide table worksheet</span><time>1d 1h left</time>
+            </li>
+            <li data-x="25" data-y="0" data-r="11">
+              <span><b>ROBO 10100</b> Project milestone: it moves</span><time>1d 23h left</time>
+            </li>
+            <li data-x="-25" data-y="-11" data-r="-7">
+              <span><b>OCN 20500</b> Field report on a sea that is not there</span><time>5d 23h left</time>
+            </li>
+            <li data-x="16" data-y="9" data-r="-5">
+              <span><b>OCN 20500</b> Final essay</span><time>11d 23h left</time>
+            </li>
+          </ul>
+          <p class="after">Assignments from every course, soonest first. Connect Gradescope and its work joins the list.</p>
+        </div>
+      </section>
+
+      <section class="tabs" data-track>
+        <h2>Four tabs per course. <span>That’s all of it.</span></h2>
+        <div class="panels">
+          <figure>
+            <figcaption>Every category, every item, and what you got.</figcaption>
+            <img src="/shots/grades.png" width="940" height="1580" loading="lazy" alt="The Grades tab, with quiz and workshop scores under their categories." />
+          </figure>
+          <figure>
+            <figcaption>What’s coming up, before what’s over.</figcaption>
+            <img src="/shots/assignments.png" width="940" height="1420" loading="lazy" alt="The Assignments tab, with upcoming work first." />
+          </figure>
+          <figure>
+            <figcaption>Announcements you can skim.</figcaption>
+            <img src="/shots/announcements.png" width="940" height="1080" loading="lazy" alt="The Announcements tab, showing a demo schedule." />
+          </figure>
+          <figure>
+            <figcaption>Every file, in one outline.</figcaption>
+            <img src="/shots/content.png" width="940" height="960" loading="lazy" alt="The Content tab, with files listed under their modules." />
+          </figure>
+        </div>
+      </section>
+
+      <section class="names">
+        <div>
+          <h2>Call it what you call it.</h2>
+          <p>Press the pencil next to a course and type. Only you see the name.</p>
+        </div>
+        <ul>
+          <li><b>ROBO 10100</b><span class="type" data-to="robot class">001 LEC Imaginary Robotics</span></li>
+          <li><b>POEM 30000</b><span class="type" data-to="8am mistake">001 SEM Verse Without Rhyme</span></li>
+          <li><b>OCN 20500</b><span class="type" data-to="the wet one">002 LEC Tides of Invented Seas</span></li>
+        </ul>
+      </section>
+
+      <section class="demo" id="demo" data-track>
+        <h2>Go on, click around.</h2>
+        <p>Here’s Darkspace with a fake semester loaded in.</p>
+        <div class="window">
+          <div class="bar">
+            <span>Darkspace</span>
+            <button type="button" id="lights" hidden>Lights on</button>
+            <a href="/demo/" target="_blank">Full page</a>
+          </div>
+          <iframe src="/demo/" title="Darkspace demo with made-up courses" loading="lazy"></iframe>
+        </div>
+      </section>
+
+      <section class="privacy" id="privacy">
+        <h2>
+          It can look, but it can’t touch. Darkspace only reads, and only from Purdue’s Brightspace, plus Gradescope if
+          you connect it. No telemetry. No other server. The extension never sees your cookies, and your password only goes
+          on the real login page.
+        </h2>
+        <a class="button" href="https://github.com/aimeeaidanu/Darkspace">Check the code yourself</a>
+      </section>
+
+      <section class="wont">
+        <h2>What it won’t do</h2>
+        <dl>
+          <div>
+            <dt>Warn you about quizzes and exams</dt>
+            <dd>Their dates aren’t in the list it reads. Every course links straight to its quizzes instead.</dd>
+          </div>
+          <div>
+            <dt>Know what you turned in on Brightspace</dt>
+            <dd>Finished work stays on the list until its due date passes. Gradescope work does show what you submitted.</dd>
+          </div>
+          <div>
+            <dt>Predict your grade</dt>
+            <dd>You see the grades Brightspace reports. The only math is turning 45 / 50 into 90%.</dd>
+          </div>
+          <div>
+            <dt>Lock up your saved data</dt>
+            <dd>
+              Courses and grades are saved on your computer, unencrypted. If you share it, delete them in Settings when
+              you’re done.
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="install" id="install">
+        <h2>Install it</h2>
+        <div class="ways">
+          <div class="way">
+            <h3>Browser extension</h3>
+            <!--if store-->
+            <p>For Chrome and Edge. It uses the Brightspace login you already have, and it keeps itself up to date.</p>
+            <a class="button main" href="STORE_URL">Add to Chrome</a>
+            <!--endif-->
+            <!--if no-store-->
+            <p>
+              For Chrome and Edge. It uses the Brightspace login you already have. It’s on its way to the Chrome Web Store.
+              Until then, you can add it by hand.
+            </p>
+            <a class="button main" href="/darkspace-extension.zip" download>Download the extension</a>
+            <ol>
+              <li>Unzip it somewhere it can stay. The browser runs it from that folder.</li>
+              <li>
+                Open <button type="button" class="copy" data-copy="chrome://extensions">chrome://extensions</button> and
+                turn on <strong>Developer mode</strong>.
+              </li>
+              <li>Choose <strong>Load unpacked</strong> and pick the <strong>darkspace</strong> folder.</li>
+              <li>Click Darkspace in the toolbar.</li>
+            </ol>
+            <!--endif-->
+          </div>
+          <div class="way">
+            <h3>Desktop app</h3>
+            <p>
+              Have your coding agent build it. Paste this into Claude Code, Codex, Cursor or whichever one you use.
+            </p>
+            <div class="prompt">
+              <button type="button" class="button" data-copy-from="prompt">Copy the prompt</button>
+              <pre id="prompt">Build and install the Darkspace desktop app on this computer. The source is https://github.com/aimeeaidanu/Darkspace
+
+1. Clone the repo and read "Setup" and "Desktop app" in its README. If they disagree with this prompt, follow the README.
+2. Check that I have what it needs: Node.js, pnpm, Rust and Tauri's system packages, in the versions the README gives. Tell me what's missing and ask me before you install anything.
+3. Run pnpm install, then pnpm build:desktop. On a Mac, run pnpm build:desktop --bundles app instead.
+4. Find the result in apps/desktop/src-tauri/target/release/bundle/. Install it the normal way for this system (on a Mac, copy Darkspace.app to /Applications), then open it.
+
+Don't ask for my Purdue or Gradescope password. I'll log in myself, in the app's own window.</pre>
+            </div>
+            <p class="by-hand">
+              Rather do it yourself? <a href="https://github.com/aimeeaidanu/Darkspace#desktop-app">Follow the README</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="end">
+        <h2><span>Now go do</span> <span>the homework.</span></h2>
+        <div class="actions"><!--if store--><a class="button main" href="STORE_URL">Add to Chrome</a><!--endif--><!--if no-store--><a class="button main" href="#install">Get the extension</a><!--endif--></div>
+        <div class="pile" aria-hidden="true">
+          <span class="grade">A+</span><span class="grade">A-</span><span class="chip due-chip">2 due this week</span
+          ><span class="grade">B+</span><span class="logo"><img src="/icon.svg" alt="" draggable="false" /></span
+          ><span class="chip code-chip">ROBO 10100</span><span class="grade">97.5</span
+          ><span class="chip">Nothing due.</span><span class="grade">A</span
+          ><span class="chip urgent-chip">2h 59m left</span><span class="chip code-chip">PUZL 10100</span
+          ><span class="grade">14/15</span>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Darkspace</p>
+      <nav aria-label="Footer">
+        <a href="https://github.com/aimeeaidanu/Darkspace">GitHub</a>
+        <a href="/demo/">Demo</a>
+        <a href="#privacy">Privacy</a>
+      </nav>
+    </footer>
+  </body>
+</html>

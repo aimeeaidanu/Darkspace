@@ -103,6 +103,7 @@ so instead of showing an empty list. It uses the regular due date, not the late 
 | `packages/ui` | The Svelte dashboard both apps use. |
 | `apps/extension` | Manifest V3 extension. |
 | `apps/desktop` | Tauri 2 app. |
+| `apps/site` | The website, with the dashboard running on invented courses as its demo. |
 | `tools/mock-brightspace` | A local stand-in for Brightspace and Gradescope, used by the browser and desktop tests. |
 
 ```sh
@@ -118,6 +119,19 @@ The desktop test opens real windows for a few seconds and needs port 4599.
 
 **Never commit real API responses, Gradescope pages, grades or cookies.** All test data is invented and lives in
 `packages/core/fixtures` and `packages/gradescope/fixtures`.
+
+### Website
+
+```sh
+pnpm site        # http://localhost:4320
+pnpm build:site  # also builds the extension and packs it as the site's download
+```
+
+Vercel deploys `main`, and gives every pull request its own preview. The settings are in `vercel.json`. After changing how
+the dashboard looks, retake the page's screenshots with `pnpm --filter @darkspace/site shots` while the site is running.
+
+Once the extension is in the Chrome Web Store, put its address in `STORE_URL` in `apps/site/vite.config.ts`. The buttons
+then become "Add to Chrome", and the manual install steps go away.
 
 ### Good to know
 
