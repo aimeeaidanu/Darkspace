@@ -2,6 +2,7 @@
   import type { Course } from '@darkspace/core';
   import { useApp } from './context.ts';
   import EditableName from './EditableName.svelte';
+  import GradescopeSettings from './GradescopeSettings.svelte';
 
   let { courses, onclear }: { courses: Course[]; onclear: () => void } = $props();
   const { platform, labelOf } = useApp();
@@ -20,11 +21,16 @@
 </section>
 
 <section>
+  <h2>Gradescope</h2>
+  <GradescopeSettings {courses} />
+</section>
+
+<section>
   <h2>Saved data</h2>
   <p class="note">
     {platform.signOut
-      ? 'Your grades and course names are saved on this computer, unencrypted. Logging out deletes them.'
-      : 'Your grades and course names are saved in this browser, unencrypted.'}
+      ? 'Your grades and course names are saved on this computer, unencrypted. Logging out deletes them and disconnects Gradescope.'
+      : 'Your grades and course names are saved in this browser, unencrypted. Deleting them also disconnects Gradescope.'}
   </p>
   <button onclick={onclear}>{platform.signOut ? 'Log out' : 'Delete saved data'}</button>
 </section>

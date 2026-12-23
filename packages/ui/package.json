@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@darkspace/core": "workspace:*",
+    "@darkspace/gradescope": "workspace:*",
     "@fontsource-variable/cascadia-code": "^5.3.1",
     "dompurify": "^3.5.2",
     "svelte": "^5.63.0"

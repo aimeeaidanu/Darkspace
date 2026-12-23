@@ -2,8 +2,11 @@
  * A stand-in for purdue.brightspace.com that serves invented fixtures. It copies how
  * the real host treats signed-out visitors: 403 with a non-JSON body for LP calls, an
  * empty 404 for LE calls, and a script redirect to /d2l/login for pages.
+ *
+ * It also stands in for www.gradescope.com. Their paths don't overlap.
  */
 import { createFixtures } from '@darkspace/core/fixtures';
+import { createGradescopePages, loginPage } from '@darkspace/gradescope/fixtures';
 import { execFileSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
@@ -24,10 +27,13 @@ export interface MockOptions {
 
 export interface MockServer {
   port: number;
-  requests: { method: string; path: string }[];
+  requests: { method: string; path: string; cookies: string[] }[];
   options: MockOptions;
   /** Ends the session on the server; the browser keeps its stale cookies. */
   expireSession(): void;
+  expireGradescope(): void;
+  /** Leaves the next request for the Brightspace home page without an answer. */
+  stallHome(): void;
   close(): Promise<void>;
 }
 
@@ -50,6 +56,9 @@ export async function startMock(options: MockOptions = {}): Promise<MockServer> 
   const fixtures = createFixtures(Date.now());
   const requests: MockServer['requests'] = [];
   let token: string | null = null;
+  const gradescope = createGradescopePages(Date.now());
+  let gradescopeToken: string | null = null;
+  let stalled = false;
 
   function signedIn(request: IncomingMessage): boolean {
     const cookies = (request.headers.cookie ?? '').split('; ');
@@ -59,7 +68,9 @@ export async function startMock(options: MockOptions = {}): Promise<MockServer> 
   function handle(request: IncomingMessage, response: ServerResponse) {
     const url = new URL(request.url ?? '/', 'http://mock');
     const path = url.pathname;
-    requests.push({ method: request.method ?? '', path: request.url ?? '' });
+    // Names only.
+    const cookieNames = (request.headers.cookie ?? '').split('; ').map((cookie) => cookie.split('=', 1)[0]!);
+    requests.push({ method: request.method ?? '', path: request.url ?? '', cookies: cookieNames });
 
     const send = (status: number, type: string, body: string, headers: Record<string, string | string[]> = {}) => {
       response.writeHead(status, { 'content-type': type, 'cache-control': 'no-store', ...headers });
@@ -94,6 +105,10 @@ export async function startMock(options: MockOptions = {}): Promise<MockServer> 
     }
 
     if (path === '/d2l/home') {
+      if (stalled) {
+        stalled = false;
+        return;
+      }
       return signedIn(request)
         ? html('Homepage', '<h1>Mock Brightspace home</h1>')
         : html('', "<script>window.location.replace('/d2l/login?target=%2fd2l%2fhome')</script>");
@@ -106,6 +121,22 @@ export async function startMock(options: MockOptions = {}): Promise<MockServer> 
       return send(302, 'text/plain', '', {
         location: '/d2l/home',
         'set-cookie': ['d2lSessionVal', 'd2lSecureSessionVal'].map((name) => `${name}=${token}${attributes}`),
+      });
+    }
+    if (path in gradescope) {
+      const cookies = (request.headers.cookie ?? '').split('; ');
+      return gradescopeToken !== null && cookies.includes(`_gradescope_session=${gradescopeToken}`)
+        ? send(200, 'text/html; charset=utf-8', gradescope[path]!)
+        : send(401, 'application/json; charset=utf-8', '{"notice":"You must be logged in to access this page."}');
+    }
+    // The real form POSTs a password. A link is enough here, and keeps this server GET-only.
+    if (path === '/login') return send(200, 'text/html; charset=utf-8', `${loginPage}<a id="gradescope-login" href="/mock-gradescope-login">Log in</a>`);
+    if (path === '/mock-gradescope-login') {
+      gradescopeToken = randomUUID();
+      const secure = options.https ? '; Secure; SameSite=None' : '';
+      return send(302, 'text/plain', '', {
+        location: '/account',
+        'set-cookie': [`_gradescope_session=${gradescopeToken}; Path=/; HttpOnly${secure}`, `mock_analytics=1; Path=/${secure}`],
       });
     }
     if (path === '/mock/expire') {
@@ -123,6 +154,8 @@ export async function startMock(options: MockOptions = {}): Promise<MockServer> 
     requests,
     options,
     expireSession: () => (token = null),
+    stallHome: () => (stalled = true),
+    expireGradescope: () => (gradescopeToken = null),
     close: () =>
       new Promise((resolve) => {
         server.close(() => resolve());

@@ -6,13 +6,14 @@ A faster, read-only way to use Purdue Brightspace, as a Chrome/Edge extension an
 - **Grades:** every course at a glance. Open one for its categories and items.
 - **Courses:** grades, assignments, announcements and content, including past courses.
 - **Your own course names:** use the pencil next to a course.
+- **Gradescope, if you want it:** deadlines, submission status and scores. [Off by default](#gradescope-optional).
 
 Pages open with the last saved copy, then refresh in the background.
 
 ## What it doesn't show
 
 - **Quiz and exam deadlines.** They aren't in the assignment list it reads. Each course links to its quizzes.
-- **What you've submitted.** Submitted work stays listed until its due date.
+- **What you've submitted on Brightspace.** Submitted work stays listed until its due date.
 - **A calculated course grade.** Grades are the ones Brightspace reports. Scores like 45 / 50 also get a percentage.
 - **Images in announcements.** Open the announcement in Brightspace to see them.
 
@@ -62,27 +63,47 @@ in again after restarting the app: it doesn't save your session, and the system 
 
 Passkeys and security keys may not work in the login window. Use another 2FA method, or the extension.
 
+## Gradescope (optional)
+
+Connect it under **Settings > Gradescope**. It shows the courses of your latest Gradescope term, with everything labeled
+"Gradescope". Link each Gradescope course to its Brightspace course there, and its work appears under that course's
+Assignments. Within a linked pair, assignments whose names match (ignoring case, spaces and punctuation) are shown once.
+An unlinked course only shows its upcoming deadlines, on the dashboard.
+
+- **Extension:** it uses the Gradescope login in your browser, and the browser asks you to allow access to gradescope.com.
+- **Desktop:** you log in to Gradescope in its own window, with a Gradescope password. Purdue's login doesn't work on
+  gradescope.com. If you only ever opened Gradescope from Brightspace, use **Forgot your password?** there to set one.
+  Expect to log in again after restarting the app.
+
+Gradescope has no public API, so this reads its web pages and can break when they change. If it can't read a page, it says
+so instead of showing an empty list. It uses the regular due date, not the late one.
+
 ## Privacy and safety
 
-- The only requests are `GET`s to `https://purdue.brightspace.com/d2l/api/`, plus the login pages you open yourself. There
-  is no telemetry and no other server.
-- **Extension:** the browser attaches its own cookies. The code never reads them, and has no permission to.
-- **Desktop:** you type your password into Purdue's page. The app doesn't read that page, and the page can't call the app.
-  Brightspace's cookies are held in memory by the Rust side, used only for the requests above, and never logged.
+- The only requests are `GET`s to `https://purdue.brightspace.com/d2l/api/`, plus the login pages you open yourself. If you
+  connect Gradescope, there are also `GET`s to `https://www.gradescope.com/account` and
+  `https://www.gradescope.com/courses/{id}`, and nothing else on that site. There is no telemetry and no other server.
+- **Extension:** the browser attaches its own cookies. The code never reads them, and has no permission to. It can't reach
+  gradescope.com until you connect, and disconnecting gives that access back. You stay logged in to Gradescope in the browser.
+- **Desktop:** you type your password into Purdue's or Gradescope's own page. The app doesn't read that page, and the page
+  can't call the app. Session cookies are held in memory by the Rust side, separately for each site, used only for the
+  requests above, and never logged.
 - Announcement HTML is reduced to basic formatting and `http(s)` links before it is shown.
 - **Saved course data, including grades, is stored unencrypted** in your browser profile or the app's data folder. On a
   shared computer, use **Delete saved data** (extension) or **Log out** (desktop) in Settings when you're done.
-  Both also delete your course names.
+  Both also delete your course names and disconnect Gradescope. **Disconnect Gradescope** deletes only the saved Gradescope
+  data and links, and on desktop its login.
 
 ## Development
 
 | Path | What it is |
 | --- | --- |
 | `packages/core` | API client, types, filtering and caching. No `fetch` and no Tauri: each app passes in `get(path)` and storage. |
+| `packages/gradescope` | Reads Gradescope's pages, caches them, and merges them with Brightspace's assignments. |
 | `packages/ui` | The Svelte dashboard both apps use. |
 | `apps/extension` | Manifest V3 extension. |
 | `apps/desktop` | Tauri 2 app. |
-| `tools/mock-brightspace` | A local stand-in for Brightspace, used by the browser and desktop tests. |
+| `tools/mock-brightspace` | A local stand-in for Brightspace and Gradescope, used by the browser and desktop tests. |
 
 ```sh
 pnpm check                                                              # types
@@ -95,16 +116,20 @@ cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml            # Rust u
 
 The desktop test opens real windows for a few seconds and needs port 4599.
 
-**Never commit real API responses, grades or cookies.** All test data is invented and lives in `packages/core/fixtures`.
+**Never commit real API responses, Gradescope pages, grades or cookies.** All test data is invented and lives in
+`packages/core/fixtures` and `packages/gradescope/fixtures`.
 
 ### Good to know
 
 - Don't turn on Tauri's `freezePrototype`. It applies to the login window too and leaves Microsoft's sign-in page blank.
+- The webview doesn't report failed page loads. If the last hop of a login stalls, the window would stay on the blank page
+  between the two sites, so the app goes back to the site by itself after a few seconds.
 - Grade rows don't name their category. The app asks `grades/categories/`, which students may not be allowed to read. If it
   can't, it matches items to categories by name and says so on the page. Unclear items go under "Other items".
 - Without a session, Brightspace answers 403 or an empty 404, the same as for a tool an instructor turned off. Core
   checks the enrollments call before deciding which one it was.
 - The app uses LP 1.65 and LE 1.101 while the server supports them, and otherwise the newest version it lists.
+- Gradescope's rows for closed assignments you never submitted have no link or id. They are shown, and link to the course.
 - Term codes use the academic year's ending year: `202710` is Fall 2026.
 
 ## Credits
