@@ -1,0 +1,24 @@
+{
+  "name": "darkspace",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.6.5",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "pnpm -r --if-present test",
+    "check": "pnpm -r --if-present check",
+    "build:extension": "pnpm --filter @darkspace/extension build",
+    "test:extension": "pnpm --filter @darkspace/extension test:e2e",
+    "desktop": "pnpm --filter @darkspace/desktop tauri dev",
+    "build:desktop": "pnpm --filter @darkspace/desktop tauri build",
+    "mock": "node tools/mock-brightspace/cli.ts"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

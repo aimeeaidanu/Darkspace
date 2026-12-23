@@ -1,0 +1,28 @@
+{
+  "name": "@darkspace/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "check": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
+    "test": "vitest run test",
+    "tauri": "tauri",
+    "test:e2e": "tauri build --debug --no-bundle --features mock --config src-tauri/tauri.mock.conf.json && node e2e/run.ts"
+  },
+  "dependencies": {
+    "@darkspace/core": "workspace:^",
+    "@darkspace/ui": "workspace:^",
+    "@tauri-apps/api": "2",
+    "svelte": "^5.63.0"
+  },
+  "devDependencies": {
+    "@darkspace/mock": "workspace:^",
+    "@sveltejs/ts-content-mapper": "^0.2.2",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "@tauri-apps/cli": "2",
+    "@types/node": "^26.6.12",
+    "svelte-check": "^4.8.2"
+  }
+}

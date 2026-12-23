@@ -1,0 +1,14 @@
+{
+  "name": "@darkspace/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./fixtures": "./fixtures/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "check": "tsc -p tsconfig.json && tsc -p tsconfig.test.json"
+  }
+}

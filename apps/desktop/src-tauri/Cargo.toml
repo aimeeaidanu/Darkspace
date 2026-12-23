@@ -1,0 +1,26 @@
+[package]
+name = "darkspace"
+version = "0.1.0"
+description = "A faster, read-only dashboard for Purdue Brightspace"
+edition = "2024"
+rust-version = "1.92"
+publish = false
+
+[features]
+# Points the app at tools/mock-brightspace and lets a test script drive it. Never ship this.
+mock = []
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+reqwest = { version = "0.13", default-features = false, features = ["gzip", "http2", "native-tls", "system-proxy"] }
+serde = { version = "1", features = ["derive"] }
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+tokio = { version = "1", features = ["time"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

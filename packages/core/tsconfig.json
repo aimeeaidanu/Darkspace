@@ -1,0 +1,7 @@
+{
+  // No DOM lib and no ambient types: `fetch`, `window`, `chrome` and Tauri do not
+  // exist here, so using one is a compile error.
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "lib": ["ES2023"], "types": [] },
+  "include": ["src", "fixtures"]
+}

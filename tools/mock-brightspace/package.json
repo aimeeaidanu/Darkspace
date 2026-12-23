@@ -1,0 +1,16 @@
+{
+  "name": "@darkspace/mock",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./server.ts",
+  "scripts": {
+    "check": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@darkspace/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12"
+  }
+}
