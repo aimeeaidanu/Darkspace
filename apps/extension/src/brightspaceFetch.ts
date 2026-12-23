@@ -1,7 +1,7 @@
 import { BRIGHTSPACE_ORIGIN, isApiPath, type HttpResult } from '@darkspace/core';
 
 /**
- * The extension's only network call: a GET under /d2l/api/. The browser attaches its
+ * The extension's only call to Brightspace: a GET under /d2l/api/. The browser attaches its
  * own Brightspace cookies; this code never sees them.
  */
 export async function brightspaceFetch(path: string): Promise<HttpResult> {

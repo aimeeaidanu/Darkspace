@@ -45,6 +45,8 @@ export function memoryStorage() {
     entries,
     get: async (key: string) => structuredClone(entries.get(key)),
     set: async (key: string, value: unknown) => void entries.set(key, structuredClone(value)),
-    clear: async () => entries.clear(),
+    clear: async (prefix = '') => {
+      for (const key of [...entries.keys()]) if (key.startsWith(prefix)) entries.delete(key);
+    },
   };
 }

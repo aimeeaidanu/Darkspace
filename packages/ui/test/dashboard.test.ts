@@ -1,22 +1,10 @@
-import { createClient } from '@darkspace/core';
 import { COURSE } from '@darkspace/core/fixtures';
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
+import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, expect, it, vi } from 'vitest';
-import { empty, fakeServer, json, memoryStorage } from '../../core/test/helpers.ts';
-import type { Platform } from '../src/context.ts';
-import Dashboard from '../src/Dashboard.svelte';
+import { empty, json } from '../../core/test/helpers.ts';
+import { open } from './open.ts';
 
 afterEach(cleanup);
-
-function open(options: { hash?: string; storage?: ReturnType<typeof memoryStorage>; platform?: Partial<Platform> } = {}) {
-  location.hash = options.hash ?? '#/';
-  const server = fakeServer(Date.now());
-  const storage = options.storage ?? memoryStorage();
-  const client = createClient({ get: (path) => server.get(path), storage });
-  const platform = { signIn: vi.fn(), ...options.platform };
-  const show = () => render(Dashboard, { client, platform });
-  return { server, storage, client, platform, show };
-}
 
 it('lists upcoming deadlines across courses and says quizzes are missing', async () => {
   open().show();

@@ -1,12 +1,16 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "main",
-  "description": "The dashboard window. The login window deliberately has no capability.",
+  "description": "The dashboard window. The login windows deliberately have no capability.",
   "windows": ["main"],
   "permissions": [
     "core:event:allow-listen",
     "core:event:allow-unlisten",
     "allow-api-get",
+    "allow-gradescope-get",
+    "allow-gradescope-log-in",
+    "allow-gradescope-log-out",
+    "allow-gradescope-restore-session",
     "allow-log-in",
     "allow-log-out",
     "allow-open-external",

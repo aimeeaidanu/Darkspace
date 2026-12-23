@@ -45,5 +45,10 @@ async function withTimeLimit<T>(work: Promise<T>): Promise<T> {
 export const storage: Storage = {
   get: (key) => withTimeLimit(run('readonly', (store) => store.get(key))),
   set: async (key, value) => void (await withTimeLimit(run('readwrite', (store) => store.put(value, key)))),
-  clear: () => withTimeLimit(run('readwrite', (store) => store.clear())),
+  clear: (prefix) =>
+    withTimeLimit(
+      run('readwrite', (store) =>
+        prefix === undefined ? store.clear() : store.delete(IDBKeyRange.bound(prefix, `${prefix}\uffff`)),
+      ),
+    ),
 };

@@ -55,6 +55,23 @@ export function percentOf(grade: string): string | null {
   return Number.isFinite(percent) ? `${formatNumber(percent)}%` : null;
 }
 
+/** Why Gradescope's part of a page is missing, as a sentence. */
+export function explainGradescope(error: ApiError): string {
+  switch (error.kind) {
+    case 'signed-out':
+      return "You're signed out of Gradescope.";
+    case 'forbidden':
+    case 'not-found':
+      return "Gradescope doesn't let you open this.";
+    case 'offline':
+      return "Couldn't reach Gradescope. Check your connection.";
+    case 'server':
+      return "Gradescope didn't answer properly. Try refreshing.";
+    case 'bad-response':
+      return "Couldn't read this Gradescope page. Its layout may have changed.";
+  }
+}
+
 /** Why a request failed, as a sentence. `what` completes it, e.g. "grades". */
 export function explain(error: ApiError, what: string): string {
   switch (error.kind) {

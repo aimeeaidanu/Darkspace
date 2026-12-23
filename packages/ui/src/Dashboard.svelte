@@ -1,5 +1,6 @@
 <script lang="ts">
   import { courseLabels, currentCourses, pastCourses, type Client } from '@darkspace/core';
+  import type { Gradescope } from '@darkspace/gradescope';
   import { onMount } from 'svelte';
   import { fromStore, readable } from 'svelte/store';
   import AllGrades from './AllGrades.svelte';
@@ -12,8 +13,8 @@
   import Settings from './Settings.svelte';
   import TopBar from './TopBar.svelte';
 
-  // Neither prop changes while the app is open.
-  const { client, platform }: { client: Client; platform: Platform } = $props();
+  // None of these change while the app is open.
+  const { client, gradescope, platform }: { client: Client; gradescope: Gradescope; platform: Platform } = $props();
   const clock = new Clock();
   // svelte-ignore state_referenced_locally
   const session = fromStore(client.session);
@@ -30,6 +31,7 @@
   // svelte-ignore state_referenced_locally
   provideApp({
     client,
+    gradescope,
     platform,
     clock,
     labelOf: (course) => labels.get(course.id) ?? courseLabels([course], names.current).get(course.id)!,
@@ -58,14 +60,16 @@
 
   async function refresh() {
     refreshing = true;
-    await client.refreshActive({ force: true });
+    await Promise.all([client.refreshActive({ force: true }), gradescope.refreshActive({ force: true })]);
     refreshing = false;
   }
 
   /** Coming back to the window is when a login elsewhere has usually just finished. */
   function onReturn() {
     clock.now = Date.now();
-    if (document.visibilityState === 'visible' && !cleared) void client.refreshActive();
+    if (document.visibilityState !== 'visible' || cleared) return;
+    void client.refreshActive();
+    void gradescope.refreshActive();
   }
 
   async function clearSavedData() {
@@ -73,8 +77,13 @@
     clearProblem = false;
     // Always do both, and never claim data is gone when it might not be.
     const fails = (step: Promise<void> | undefined) => (step ?? Promise.resolve()).then(() => false, () => true);
-    const clearFailed = await fails(client.clear());
-    clearProblem = (await fails(platform.signOut?.())) || clearFailed;
+    const results = [
+      await fails(client.clear()),
+      await fails(gradescope.disconnect()),
+      await fails(platform.gradescope.disconnect()),
+      await fails(platform.signOut?.()),
+    ];
+    clearProblem = results.includes(true);
   }
 
   function startAgain() {

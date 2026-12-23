@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@darkspace/core": "workspace:^",
+    "@darkspace/gradescope": "workspace:^",
     "@darkspace/ui": "workspace:^",
     "@tauri-apps/api": "2",
     "svelte": "^5.63.0"

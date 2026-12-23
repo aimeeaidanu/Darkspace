@@ -9,10 +9,11 @@
   "background": { "service_worker": "background.js", "type": "module" },
   "permissions": ["storage"],
   "host_permissions": ["https://purdue.brightspace.com/*"],
+  "optional_host_permissions": ["https://www.gradescope.com/*"],
   "content_scripts": [
     { "matches": ["https://purdue.brightspace.com/d2l/*"], "js": ["relay.js"], "run_at": "document_start" }
   ],
   "content_security_policy": {
-    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://purdue.brightspace.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://purdue.brightspace.com https://www.gradescope.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
   }
 }

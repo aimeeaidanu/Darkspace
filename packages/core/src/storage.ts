@@ -2,7 +2,8 @@
 export interface Storage {
   get(key: string): Promise<unknown>;
   set(key: string, value: unknown): Promise<void>;
-  clear(): Promise<void>;
+  /** Deletes everything, or only the keys that start with `prefix`. */
+  clear(prefix?: string): Promise<void>;
 }
 
 export interface Saved<T> {

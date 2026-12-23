@@ -1,0 +1,6 @@
+{
+  // The DOM is here for DOMParser. As in core, the apps do the fetching.
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "lib": ["ES2023", "DOM", "DOM.Iterable"], "types": [] },
+  "include": ["src", "fixtures", "test"]
+}
