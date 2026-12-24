@@ -29,8 +29,8 @@
   <h2>Saved data</h2>
   <p class="note">
     {platform.signOut
-      ? 'Your grades and course names are saved on this computer, unencrypted. Logging out deletes them and disconnects Gradescope.'
-      : 'Your grades and course names are saved in this browser, unencrypted. Deleting them also disconnects Gradescope.'}
+      ? 'Your grades, course names and what-if grades are saved on this computer, unencrypted. Logging out deletes them and disconnects Gradescope.'
+      : 'Your grades, course names and what-if grades are saved in this browser, unencrypted. Deleting them also disconnects Gradescope.'}
   </p>
   <button onclick={onclear}>{platform.signOut ? 'Log out' : 'Delete saved data'}</button>
 </section>

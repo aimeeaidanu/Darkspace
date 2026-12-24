@@ -4,6 +4,8 @@ A faster, read-only way to use Purdue Brightspace, as a Chrome/Edge extension an
 
 - **Dashboard:** your courses, and what's due next across all of them.
 - **Grades:** every course at a glance. Open one for its categories and items.
+- **What if?** Press it on a course's Grades tab to edit the grades and weights in place, pick the grade you want, and see what
+  it takes on the final or anything else that isn't graded yet. You can add items Brightspace doesn't list.
 - **Courses:** grades, assignments, announcements and content, including past courses.
 - **Your own course names:** use the pencil next to a course.
 - **Gradescope, if you want it:** deadlines, submission status and scores. [Off by default](#gradescope-optional).
@@ -14,7 +16,8 @@ Pages open with the last saved copy, then refresh in the background.
 
 - **Quiz and exam deadlines.** They aren't in the assignment list it reads. Each course links to its quizzes.
 - **What you've submitted on Brightspace.** Submitted work stays listed until its due date.
-- **A calculated course grade.** Grades are the ones Brightspace reports. Scores like 45 / 50 also get a percentage.
+- **An official-looking calculated grade.** Grades are the ones Brightspace reports. Scores like 45 / 50 also get a percentage.
+  Only **What if?** calculates a course grade, and it's an estimate.
 - **Images in announcements.** Open the announcement in Brightspace to see them.
 
 ## Setup
@@ -91,8 +94,8 @@ so instead of showing an empty list. It uses the regular due date, not the late 
 - Announcement HTML is reduced to basic formatting and `http(s)` links before it is shown.
 - **Saved course data, including grades, is stored unencrypted** in your browser profile or the app's data folder. On a
   shared computer, use **Delete saved data** (extension) or **Log out** (desktop) in Settings when you're done.
-  Both also delete your course names and disconnect Gradescope. **Disconnect Gradescope** deletes only the saved Gradescope
-  data and links, and on desktop its login.
+  Both also delete your course names and what-if grades, and disconnect Gradescope. **Disconnect Gradescope** deletes only
+  the saved Gradescope data and links, and on desktop its login.
 
 ## Development
 
@@ -140,6 +143,9 @@ then become "Add to Chrome", and the manual install steps go away.
   between the two sites, so the app goes back to the site by itself after a few seconds.
 - Grade rows don't name their category. The app asks `grades/categories/`, which students may not be allowed to read. If it
   can't, it matches items to categories by name and says so on the page. Unclear items go under "Other items".
+- What-if weights start from Brightspace's, or from points if it shares none. Weights beyond 100 count as extra credit. A
+  category's row may or may not include its ungraded items, so `packages/core/src/whatIf.ts` compares it with the items to
+  tell. Items that aren't in the response, often an unposted final, have to be added by hand.
 - Without a session, Brightspace answers 403 or an empty 404, the same as for a tool an instructor turned off. Core
   checks the enrollments call before deciding which one it was.
 - The app uses LP 1.65 and LE 1.101 while the server supports them, and otherwise the newest version it lists.

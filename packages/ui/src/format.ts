@@ -55,6 +55,17 @@ export function percentOf(grade: string): string | null {
   return Number.isFinite(percent) ? `${formatNumber(percent)}%` : null;
 }
 
+/** One decimal, rounded up: scoring what it says must always be enough. */
+export const formatNeeded = (value: number) => formatNumber(Math.ceil(value * 10 - 1e-6) / 10);
+
+/** Reads "85", "85%" or "42.5/50" (as 85). Null for anything else. */
+export function parseAmount(text: string): number | null {
+  const match = /^(\d+\.?\d*|\.\d+)\s*(?:%|\/\s*(\d+\.?\d*|\.\d+))?$/.exec(text.trim());
+  if (!match) return null;
+  const amount = match[2] === undefined ? Number(match[1]) : (Number(match[1]) / Number(match[2])) * 100;
+  return Number.isFinite(amount) ? amount : null;
+}
+
 /** Why Gradescope's part of a page is missing, as a sentence. */
 export function explainGradescope(error: ApiError): string {
   switch (error.kind) {
