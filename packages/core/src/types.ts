@@ -25,7 +25,7 @@ export interface CourseList {
   incomplete: boolean;
 }
 
-export type GradeKind = 'category' | 'numeric' | 'text' | 'other';
+export type GradeKind = 'category' | 'numeric' | 'text' | 'calculated' | 'other';
 
 export interface GradeItem {
   /** Brightspace's id for the grade item. Missing in some responses. */

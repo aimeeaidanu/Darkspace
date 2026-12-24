@@ -6,6 +6,8 @@ export * from './content.ts';
 export * from './deadlines.ts';
 export * from './gradebook.ts';
 export type { Names } from './names.ts';
+export type { PerCourse } from './perCourse.ts';
+export * from './whatIf.ts';
 export * from './pages.ts';
 export * from './resource.ts';
 export * from './client.ts';

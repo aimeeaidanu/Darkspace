@@ -1,9 +1,11 @@
 import { createApi, DEFAULT_VERSIONS, type ApiVersions } from './api.ts';
 import { limitConcurrency, type ApiError, type Get } from './http.ts';
 import { createNames, type Names } from './names.ts';
+import { createPerCourse, type PerCourse } from './perCourse.ts';
 import { createResource, type Resource } from './resource.ts';
 import { readSaved, writeSaved, type Storage } from './storage.ts';
 import type { Announcement, Assignment, CourseList, FinalGrade, GradeCategory, GradeItem, Module } from './types.ts';
+import { isPlan, type Plan } from './whatIf.ts';
 
 export type SessionState = 'unknown' | 'signed-in' | 'signed-out';
 
@@ -11,6 +13,8 @@ export interface Client {
   session: { subscribe(listener: (state: SessionState) => void): () => void };
   /** The reader's own names for courses. */
   names: Names;
+  /** The reader's what-if grades. */
+  plans: PerCourse<Plan>;
   courses(): Resource<CourseList>;
   grades(courseId: number): Resource<GradeItem[]>;
   gradeCategories(courseId: number): Resource<GradeCategory[] | null>;
@@ -20,7 +24,7 @@ export interface Client {
   content(courseId: number): Resource<Module[]>;
   /** Refreshes everything on screen. */
   refreshActive(options?: { force?: boolean }): Promise<void>;
-  /** Deletes everything in storage, course names included, and forgets what is in memory. */
+  /** Deletes everything in storage, course names and what-if grades included, and forgets what is in memory. */
   clear(): Promise<void>;
 }
 
@@ -49,6 +53,7 @@ export function createClient(options: { get: Get; storage: Storage; now?: () => 
   }
 
   const names = createNames(storage);
+  const plans = createPerCourse(storage, 'what-if', isPlan);
 
   let session: SessionState = 'unknown';
   const sessionListeners = new Set<(state: SessionState) => void>();
@@ -89,6 +94,7 @@ export function createClient(options: { get: Get; storage: Storage; now?: () => 
       },
     },
     names,
+    plans,
     courses: () => resource('courses', api.courses, (list) => list.incomplete),
     grades: (id) => resource(`grades:${id}`, () => api.grades(id)),
     gradeCategories: (id) => resource(`grade-categories:${id}`, () => api.gradeCategories(id)),
@@ -107,6 +113,7 @@ export function createClient(options: { get: Get; storage: Storage; now?: () => 
       resources.clear();
       versions = null;
       names.forget();
+      plans.forget();
       await storage.clear();
     },
   };

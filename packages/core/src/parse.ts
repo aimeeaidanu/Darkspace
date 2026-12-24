@@ -107,7 +107,13 @@ function parseCourse(item: Raw): Course | null {
   };
 }
 
-const GRADE_KINDS: Record<number, GradeKind> = { 1: 'numeric', 4: 'text', 9: 'category' };
+const GRADE_KINDS: Record<number, GradeKind> = {
+  1: 'numeric',
+  4: 'text',
+  5: 'calculated',
+  6: 'calculated', // A formula.
+  9: 'category',
+};
 
 export function parseGrades(raw: unknown): GradeItem[] {
   return requireObjects(raw).map((item) => ({

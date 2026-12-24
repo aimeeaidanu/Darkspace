@@ -226,6 +226,13 @@ test('screenshots', async ({ context, dashboard }) => {
       await dashboard.evaluate((name) => (location.hash = `#/course/${name === 'grades' ? 9007 : 9001}/${name}`), tab);
       await dashboard.waitForTimeout(400);
       await shot(`${tab}-${scheme}`);
+      if (tab !== 'grades') continue;
+      await dashboard.getByRole('button', { name: 'What if?' }).click();
+      await dashboard.getByRole('button', { name: 'Add an item' }).click();
+      await dashboard.getByLabel('Name of added item 1').fill('Final project');
+      await shot(`what-if-${scheme}`);
+      await dashboard.getByRole('button', { name: 'Start over' }).click();
+      await dashboard.getByRole('button', { name: 'Done' }).click();
     }
   }
   for (const page of ['grades', 'settings']) {

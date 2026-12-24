@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { formatAgo, formatRelative, formatScore, formatTimeLeft, percentOf } from '../src/format.ts';
+import { formatAgo, formatNeeded, formatRelative, formatScore, formatTimeLeft, parseAmount, percentOf } from '../src/format.ts';
 import { parseRoute } from '../src/route.ts';
 
 const HOUR = 3_600_000;
@@ -40,6 +40,24 @@ it.each([
   ['– / 40', null],
   ['', null],
 ])('percentOf(%j) is %j', (grade, percent) => expect(percentOf(grade)).toBe(percent));
+
+it('never rounds a needed score down', () => {
+  expect(formatNeeded(84.41)).toBe('84.5');
+  expect(formatNeeded(84.4)).toBe('84.4');
+  expect(formatNeeded(90.00000000001)).toBe('90');
+});
+
+it.each([
+  ['85', 85],
+  [' 9. ', 9],
+  ['.5', 0.5],
+  ['85 %', 85],
+  ['42.5/50', 85],
+  ['5/0', null],
+  ['-5', null],
+  ['B+', null],
+  ['', null],
+])('parseAmount(%j) is %j', (text, amount) => expect(parseAmount(text)).toBe(amount));
 
 it('parses routes', () => {
   expect(parseRoute('#/course/12/content')).toEqual({ view: 'course', courseId: 12, tab: 'content' });
